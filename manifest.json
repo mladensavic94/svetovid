@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Data Collection Visibility",
+  "name": "Svetovid",
   "version": "0.1.0",
   "description": "See what data websites collect about you — explained in plain language.",
 
@@ -44,5 +44,10 @@
     "128": "icons/icon128.png"
   },
 
-  "web_accessible_resources": []
+  "web_accessible_resources": [
+    {
+      "resources": ["content/main-world.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
 }

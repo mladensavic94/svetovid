@@ -23,6 +23,21 @@ const TYPE_LABELS = {
   beacon_send: 'Beacon sent',
 };
 
+const DETAIL_LABELS = {
+  sdk: 'SDK',
+  key: 'Key',
+  size: 'Size (chars)',
+  name: 'Name',
+  secure: 'Secure',
+  sameSite: 'SameSite',
+  expires: 'Expires',
+  method: 'Method',
+  count: 'Properties read',
+  tracker_category: 'Category',
+  width: 'Width',
+  height: 'Height',
+};
+
 async function init() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab) return;
@@ -46,7 +61,6 @@ async function init() {
   for (const [category, label] of Object.entries(CATEGORY_LABELS)) {
     const categoryEvents = byCategory[category];
     if (!categoryEvents || categoryEvents.length === 0) continue;
-
     container.appendChild(buildCategorySection(category, label, categoryEvents, explainers[category]));
   }
 }
@@ -59,7 +73,7 @@ function buildCategorySection(category, label, events, explainer) {
   header.className = 'category-header';
   header.setAttribute('aria-expanded', 'false');
   header.innerHTML = `
-    <span class="chevron">▶</span>
+    <span class="chevron" aria-hidden="true">▶</span>
     <span>${label}</span>
     <span class="category-count">${events.length}</span>
   `;
@@ -75,6 +89,7 @@ function buildCategorySection(category, label, events, explainer) {
       const a = document.createElement('a');
       a.href = explainer.link.url;
       a.target = '_blank';
+      a.rel = 'noopener noreferrer';
       a.textContent = ' Learn more';
       exp.appendChild(a);
     }
@@ -83,11 +98,7 @@ function buildCategorySection(category, label, events, explainer) {
 
   const list = document.createElement('ul');
   list.className = 'event-list';
-
-  for (const event of events) {
-    list.appendChild(buildEventItem(event));
-  }
-
+  for (const event of events) list.appendChild(buildEventItem(event));
   body.appendChild(list);
 
   header.addEventListener('click', () => {
@@ -105,16 +116,57 @@ function buildEventItem(event) {
   const li = document.createElement('li');
   li.className = 'event-item';
 
-  li.innerHTML = `
+  const details = buildDetailsRows(event);
+  const hasDetails = details.length > 0;
+
+  const summaryRow = document.createElement('div');
+  summaryRow.className = 'event-summary' + (hasDetails ? ' expandable' : '');
+  summaryRow.setAttribute('role', hasDetails ? 'button' : 'presentation');
+  if (hasDetails) summaryRow.setAttribute('aria-expanded', 'false');
+
+  summaryRow.innerHTML = `
     <span class="severity-dot ${event.severity}" aria-hidden="true"></span>
-    <span class="event-label">
-      ${TYPE_LABELS[event.type] || event.type}
-      <div class="event-domain">${event.source_domain || 'this site'}</div>
+    <span class="event-label">${TYPE_LABELS[event.type] || event.type}${event.source_domain ? `<div class="event-domain">${event.source_domain}</div>` : ''}</span>
+    <span class="event-meta">
+      <span class="event-count">×${event.count}</span>
+      ${hasDetails ? '<span class="item-chevron" aria-hidden="true">▶</span>' : ''}
     </span>
-    <span class="event-count">×${event.count}</span>
   `;
 
+  li.appendChild(summaryRow);
+
+  if (hasDetails) {
+    const detailPanel = document.createElement('dl');
+    detailPanel.className = 'event-details';
+    for (const [k, v] of details) {
+      detailPanel.innerHTML += `<dt>${k}</dt><dd>${v}</dd>`;
+    }
+    li.appendChild(detailPanel);
+
+    summaryRow.addEventListener('click', () => {
+      const expanded = summaryRow.getAttribute('aria-expanded') === 'true';
+      summaryRow.setAttribute('aria-expanded', String(!expanded));
+      detailPanel.classList.toggle('open', !expanded);
+    });
+  }
+
   return li;
+}
+
+function buildDetailsRows(event) {
+  const rows = [];
+  const d = event.details || {};
+
+  for (const [k, v] of Object.entries(d)) {
+    if (v === null || v === undefined || v === '') continue;
+    const label = DETAIL_LABELS[k] || k;
+    rows.push([label, String(v)]);
+  }
+
+  if (event.source_owner) rows.push(['Owner', event.source_owner]);
+  if (event.first_seen) rows.push(['First seen', new Date(event.first_seen).toLocaleTimeString()]);
+
+  return rows;
 }
 
 function groupBy(arr, fn) {
@@ -127,8 +179,7 @@ function groupBy(arr, fn) {
 
 async function loadExplainers() {
   try {
-    const url = chrome.runtime.getURL('explainers/en.json');
-    const resp = await fetch(url);
+    const resp = await fetch(chrome.runtime.getURL('explainers/en.json'));
     return await resp.json();
   } catch {
     return {};

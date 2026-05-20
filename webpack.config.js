@@ -11,6 +11,7 @@ module.exports = (env = {}) => {
     entry: {
       'background/service-worker': './background/service-worker.js',
       'content/inject': './content/inject.js',
+      'content/main-world': './content/main-world.js',
     },
     output: {
       path: path.resolve(__dirname, outDir),

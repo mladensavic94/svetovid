@@ -1,0 +1,62 @@
+{
+  "fingerprinting": {
+    "summary": "Signals consistent with browser fingerprinting were detected. This means the site read hardware or browser details that can identify your device without a cookie.",
+    "what_it_is": "Browser fingerprinting combines dozens of small details about your browser and device — screen size, fonts, graphics card, language settings — into a profile that can identify you uniquely, even across different websites.",
+    "why_it_matters": "Unlike cookies, fingerprints can't be deleted and don't require your consent. Advertisers and data brokers use them to track you across the web.",
+    "how_sites_do_it": "Scripts read properties like Canvas rendering output, AudioContext characteristics, WebGL hardware info, and the list of installed fonts. No single property is identifying, but together they form a near-unique signature.",
+    "what_you_can_do": "Firefox with Enhanced Tracking Protection or the Brave browser both resist fingerprinting more than Chrome. No extension can fully block fingerprinting on Chrome.",
+    "what_we_cant_tell_you": "We can only see that these APIs were used — not whether the site actually built or sent a fingerprint. Most fingerprinting happens server-side after the data is collected.",
+    "link": {
+      "url": "https://coveryourtracks.eff.org/",
+      "label": "Test your fingerprint — EFF Cover Your Tracks"
+    }
+  },
+  "tracking": {
+    "summary": "Requests were made to known third-party trackers. These are companies whose scripts run on this site and can follow you across the web.",
+    "what_it_is": "Third-party trackers are scripts or resources loaded from a different company than the one running the website. They report your visit back to advertising and analytics networks.",
+    "why_it_matters": "Each tracker can link your visit here to your visits on other sites that use the same service, building a profile of your browsing history without your knowledge.",
+    "how_sites_do_it": "Sites include a small script tag or pixel from an ad network, analytics provider, or data broker. When your browser loads it, the tracker's server logs your IP address and visit.",
+    "what_you_can_do": "uBlock Origin (Firefox), Privacy Badger, or switching to a browser with built-in tracker blocking (Firefox, Brave) can reduce third-party tracking.",
+    "what_we_cant_tell_you": "We detect known trackers from a bundled list. New or obscure trackers not on the list won't appear here.",
+    "link": {
+      "url": "https://privacyguides.org/en/browser-extensions/",
+      "label": "Browser extension recommendations — Privacy Guides"
+    }
+  },
+  "storage": {
+    "summary": "This site wrote cookies or data to your browser's local storage. Some of this is normal; some is used for tracking.",
+    "what_it_is": "Cookies and local storage let websites save small pieces of data in your browser — for example, keeping you logged in. They can also be used to track you across sessions.",
+    "why_it_matters": "Long-lived third-party cookies are the traditional way advertisers track you across sites. First-party cookies can also be used for analytics and session replay.",
+    "how_sites_do_it": "A site can set a cookie via HTTP response headers (not visible here) or JavaScript. Local storage works similarly but has no expiry and no server-side equivalent.",
+    "what_you_can_do": "Most browsers let you block third-party cookies. In Chrome: Settings → Privacy and security → Cookies. Firefox blocks them by default.",
+    "what_we_cant_tell_you": "We show cookie names and sizes but never the values, so we can't tell you what data is actually stored. HttpOnly cookies set by the server are not visible to us at all.",
+    "link": {
+      "url": "https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop",
+      "label": "Cookie controls — Mozilla Support"
+    }
+  },
+  "session_replay": {
+    "summary": "A session recording SDK was detected. This records your mouse movements, clicks, and keystrokes as you use the site.",
+    "what_it_is": "Session replay tools (like FullStory, Hotjar, LogRocket) record everything you do on a page — where you move your mouse, what you click, what you type — and replay it for the site's developers.",
+    "why_it_matters": "Even with masking settings enabled, sensitive information can leak. Research has found passwords and credit card numbers captured by session replay scripts on major sites.",
+    "how_sites_do_it": "A small JavaScript SDK is loaded from the provider's CDN. It hooks into browser events and streams or batches interactions to the provider's servers.",
+    "what_you_can_do": "There is no reliable way to opt out of session replay other than using a content blocker that blocks the replay SDK's domain, or not visiting the site.",
+    "what_we_cant_tell_you": "We detect the presence of the SDK but not what data it actually captured or whether masking was configured correctly.",
+    "link": {
+      "url": "https://www.eff.org/deeplinks/2017/11/most-websites-have-third-party-trackers-even-if-you-dont-know-it",
+      "label": "Session replay research — EFF"
+    }
+  },
+  "communication": {
+    "summary": "The page sent data to external servers using invisible pixels or beacons — methods designed to report your visit without you noticing.",
+    "what_it_is": "Tracking pixels are tiny, invisible images loaded from a third-party server. Beacons are small data packets sent via JavaScript. Both are used to signal that you visited a page or completed an action.",
+    "why_it_matters": "Email pixels are the same technique — they tell the sender that you opened their email. On websites they're used to log conversions, page views, and behavior for ad attribution.",
+    "how_sites_do_it": "A 1×1 pixel image is embedded in the page with a URL that carries tracking parameters. Beacons use navigator.sendBeacon() to fire data reliably even as you navigate away.",
+    "what_you_can_do": "Blocking third-party requests with uBlock Origin or a DNS-level blocker (Pi-hole, NextDNS) will prevent most pixel and beacon tracking.",
+    "what_we_cant_tell_you": "We can see that a pixel or beacon was sent, but not what data was included in the URL or payload.",
+    "link": {
+      "url": "https://privacyguides.org/en/dns/",
+      "label": "DNS-level blocking — Privacy Guides"
+    }
+  }
+}

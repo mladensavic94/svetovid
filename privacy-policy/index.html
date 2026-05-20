@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Data Collection Visibility</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 680px; margin: 48px auto; padding: 0 24px; line-height: 1.7; color: #1a1a2e; }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 32px; margin-bottom: 8px; }
+    p, ul { margin-bottom: 16px; }
+    ul { padding-left: 20px; }
+    .updated { color: #6b7280; font-size: 14px; }
+    a { color: #5B5EA6; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: May 2026</p>
+
+  <p>Data Collection Visibility is a browser extension that helps you see what data websites collect about you. This policy explains how the extension itself handles your data.</p>
+
+  <h2>What data the extension collects</h2>
+  <p>The extension detects signals of data collection activity on the pages you visit. The information it records includes:</p>
+  <ul>
+    <li>Domain names of third-party trackers detected on the current page</li>
+    <li>Types of browser APIs accessed (Canvas, AudioContext, WebGL, etc.)</li>
+    <li>Cookie names and sizes (never cookie values)</li>
+    <li>localStorage/sessionStorage key names and sizes (never values)</li>
+    <li>Whether session replay scripts are present</li>
+    <li>Whether tracking pixels or beacons were sent</li>
+  </ul>
+
+  <h2>Where your data goes</h2>
+  <p><strong>Nowhere.</strong> All detection data is stored only in your browser's session storage and is cleared when you close the browser. The extension makes no network requests of its own — no analytics, no telemetry, no remote calls of any kind.</p>
+
+  <h2>What the extension cannot see</h2>
+  <ul>
+    <li>Cookie values</li>
+    <li>Storage values</li>
+    <li>Form field contents</li>
+    <li>Request or response bodies</li>
+    <li>Your browsing history beyond the current tab session</li>
+    <li>Server-side fingerprinting or profiling</li>
+    <li>IP-based tracking</li>
+  </ul>
+
+  <h2>Permissions</h2>
+  <p>The extension requests these Chrome permissions:</p>
+  <ul>
+    <li><strong>storage</strong> — to save detection results in session storage (local only, cleared on browser close)</li>
+    <li><strong>cookies</strong> — to read cookie metadata (names and flags, never values)</li>
+    <li><strong>webRequest</strong> — to observe outgoing network requests and classify them against the bundled tracker list</li>
+    <li><strong>tabs / activeTab</strong> — to associate detections with the current tab and update the badge count</li>
+    <li><strong>host permissions (&lt;all_urls&gt;)</strong> — required to observe requests on any page you visit</li>
+  </ul>
+
+  <h2>Third-party data</h2>
+  <p>The extension ships with a bundled snapshot of the <a href="https://github.com/duckduckgo/tracker-radar" target="_blank">DuckDuckGo Tracker Radar</a> dataset, used purely for local lookup. No data is sent to DuckDuckGo or any other party.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or concerns? <a href="https://github.com/mladensavic94/data-collection-visibility/issues">Open an issue on GitHub</a>.</p>
+</body>
+</html>
